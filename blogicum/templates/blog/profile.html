@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}@{{ profile.username }}{% endblock %}
+{% block content %}
+  <h1>@{{ profile.username }}</h1>
+  <p>{{ profile.first_name }} {{ profile.last_name }}</p>
+  <p>{{ profile.email }}</p>
+  {% if user == profile %}
+    <a href="{% url 'blog:edit_profile' %}">Редактировать профиль</a>
+    <a href="{% url 'password_change' %}">Изменить пароль</a>
+  {% endif %}
+  {% for post in page_obj %}
+    {% include "blog/includes/post_card.html" %}
+  {% endfor %}
+  {% include "includes/paginator.html" %}
+{% endblock %}

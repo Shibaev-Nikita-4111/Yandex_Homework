@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Комментарий{% endblock %}
+{% block content %}
+  {% if comment %}
+    <h1>Удалить комментарий?</h1>
+    <p>{{ comment.text }}</p>
+  {% else %}
+    <h1>Редактировать комментарий</h1>
+  {% endif %}
+  <form method="post">
+    {% csrf_token %}
+    {% if form %}{{ form.as_p }}{% endif %}
+    <button type="submit" class="btn btn-danger">Подтвердить</button>
+  </form>
+{% endblock %}
